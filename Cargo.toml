@@ -19,8 +19,8 @@ keywords = ["router", "i18n", "store", "crdt", "strata"]
 categories = ["gui", "web-programming"]
 
 [workspace.dependencies]
-strata-dom = "0.1.4"
-strata-macro = "0.1.4"
+strata-dom = "0.1.5"
+strata-macro = "0.1.5"
 strata-storage = "0.1.1"
 serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0"

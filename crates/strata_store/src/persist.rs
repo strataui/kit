@@ -49,11 +49,13 @@ where
     // Attach persistence listener
     let store_storage = storage;
     let store_key = key;
-    store.subscribe(move |new_state| {
-        if let Ok(serialized) = serde_json::to_string(new_state) {
-            store_storage.set(&store_key, serialized);
-        }
-    });
+    store
+        .subscribe(move |new_state| {
+            if let Ok(serialized) = serde_json::to_string(new_state) {
+                store_storage.set(&store_key, serialized);
+            }
+        })
+        .detach();
 
     store
 }

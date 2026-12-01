@@ -143,7 +143,7 @@ dependencies = [
 
 [[package]]
 name = "strata-dom"
-version = "0.1.4"
+version = "0.1.5"
 dependencies = [
  "strata-primitives",
 ]
@@ -157,7 +157,7 @@ dependencies = [
 
 [[package]]
 name = "strata-macro"
-version = "0.1.4"
+version = "0.1.5"
 
 [[package]]
 name = "strata-primitives"

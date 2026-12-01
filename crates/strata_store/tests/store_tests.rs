@@ -80,3 +80,48 @@ fn test_reactive_store_derive_integration() {
     assert_eq!(snap.load_avg, 2.85);
     assert_eq!(snap.active_tasks, 16);
 }
+
+#[derive(ReactiveStore, Clone, Debug, PartialEq)]
+pub struct GenericTelemetryState<T: Clone + PartialEq + 'static = i32, const N: usize = 2>
+where
+    T: Default,
+{
+    pub label: String,
+    pub sample: T,
+    pub history: [T; N],
+}
+
+impl<T: Clone + PartialEq + Default + 'static, const N: usize> Default
+    for GenericTelemetryState<T, N>
+{
+    fn default() -> Self {
+        Self {
+            label: String::new(),
+            sample: T::default(),
+            history: std::array::from_fn(|_| T::default()),
+        }
+    }
+}
+
+#[test]
+fn test_generic_reactive_store_with_trait_bounds_const_generic_and_where_clause() {
+    let initial = GenericTelemetryState::<u32, 3> {
+        label: "sensor-a".to_string(),
+        sample: 42,
+        history: [1, 2, 3],
+    };
+    let store = initial.into_store();
+    assert_eq!(store.label.get(), "sensor-a");
+    assert_eq!(store.sample.get(), 42);
+    assert_eq!(store.history.get(), [1, 2, 3]);
+
+    let snap = store.snapshot();
+    store.sample.set(99);
+    assert_eq!(store.sample.get(), 99);
+    store.restore(&snap);
+    assert_eq!(store.sample.get(), 42);
+
+    let default_store: GenericTelemetryStateStore<i32, 2> = Default::default();
+    assert_eq!(default_store.sample.get(), 0);
+}
+
